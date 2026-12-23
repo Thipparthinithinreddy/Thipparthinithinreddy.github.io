@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Nithin Reddy Thipparthi — MS Computer Science at Wright State University '27, focused on AI/ML engineering and seeking AI/ML internships." />
+<link rel="icon" href="data:," />
+<title>Nithin Reddy Thipparthi — AI/ML Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1120; --bg2:#0e1626; --panel:#101a2c; --panel2:#142238;
+    --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.30);
+    --text:#f2f5f9; --muted:#b6c0d1; --dim:#8e9bb0;
+    --accent:#7ab8e6; --accent-strong:#2f6fad; --accent-hover:#3a7cbe;
+    --accent-soft:rgba(122,184,230,.12); --teal:#5fb8ad;
+    --radius:20px; --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Figtree",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#0b2239}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,17,32,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:20px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.01em;margin-right:auto;min-height:44px}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;background:var(--accent-strong);color:#ffffff;
+    display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;letter-spacing:-.02em;flex:none;
+  }
+  .brand small{display:block;font-weight:500;color:var(--dim);font-size:12px;line-height:1.2}
+  nav.links{display:flex;gap:4px}
+  nav.links a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;
+    padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+  .nav-cta{
+    text-decoration:none;background:var(--text);color:#0b1120;font-weight:700;font-size:15px;
+    padding:10px 18px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;gap:8px;flex:none;
+  }
+  .nav-cta:hover{background:var(--accent);color:#0b2239}
+  .menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--text);border-radius:12px;width:44px;height:44px;place-items:center}
+  .mobile-menu{display:none;border-top:1px solid var(--line);padding:10px 24px 18px}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:0}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  #net{position:absolute;inset:0;width:100%;height:100%;opacity:.45;pointer-events:none}
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);
+    gap:56px;padding:84px 0 72px;align-items:center;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(95,184,173,.4);
+    background:rgba(95,184,173,.08);color:#b7ddd6;border-radius:999px;
+    padding:7px 14px 7px 11px;font-size:13.5px;font-weight:600;margin-bottom:26px;
+  }
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(95,184,173,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,184,173,.45)}70%{box-shadow:0 0 0 9px rgba(95,184,173,0)}100%{box-shadow:0 0 0 0 rgba(95,184,173,0)}}
+  h1{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.035em;
+    font-size:clamp(52px,8.2vw,104px);line-height:.96;margin:0 0 24px;text-wrap:balance;
+  }
+  h1 .thin{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(242,245,249,.72)}
+  h1 .accent{color:var(--accent)}
+  .role{font-size:clamp(18px,2.4vw,22px);font-weight:600;line-height:1.45;margin:0 0 14px;max-width:34em}
+  .role .sep{color:var(--accent);padding:0 2px}
+  .hero-sub{color:var(--muted);max-width:36em;margin:0 0 34px;font-size:17.5px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:16px;
+    padding:13px 24px;border-radius:999px;min-height:50px;border:1px solid transparent;transition:transform .18s ease,background .18s ease,border-color .18s ease;
+  }
+  .btn svg{flex:none}
+  .btn-primary{background:var(--accent-strong);color:#ffffff}
+  .btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--line2);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;color:var(--dim);font-size:14.5px;font-weight:600}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+
+  .now-card{
+    background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    border:1px solid var(--line2);border-radius:24px;padding:28px;position:relative;
+  }
+  .now-card::before{content:"";position:absolute;inset:0;border-radius:24px;padding:1px;
+    background:linear-gradient(150deg,rgba(122,184,230,.45),transparent 45%,rgba(148,163,184,.25));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .now-card h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .now-row{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .now-row:first-of-type{border-top:0;padding-top:0}
+  .now-row .ic{width:38px;height:38px;flex:none;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .now-row b{display:block;font-size:16px;line-height:1.35}
+  .now-row p{margin:2px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+  .focus-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{
+    border:1px solid var(--line2);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:var(--muted);
+    background:rgba(255,255,255,.03);
+  }
+
+  /* ---------- Ticker ---------- */
+  .ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg2);padding:16px 0}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 38s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;
+    color:rgba(242,245,249,.52);padding:0 18px;white-space:nowrap;display:inline-flex;align-items:center;gap:36px;
+  }
+  .ticker-track span::after{content:"✦";color:var(--accent);font-size:13px}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{padding:92px 0}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:15px;font-weight:600}
+  h2.title{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em;
+    font-size:clamp(36px,5vw,56px);line-height:1.02;margin:0;
+  }
+  .sec-lede{color:var(--muted);max-width:44em;margin:0 0 48px;font-size:18px}
+
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start}
+  .about-big{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:600;letter-spacing:-.02em;
+    font-size:clamp(27px,3.6vw,40px);line-height:1.22;margin:0;
+  }
+  .about-big em{font-style:normal;color:var(--accent)}
+  .about-copy p{color:var(--muted);margin:0 0 18px;font-size:17.5px}
+  .about-copy p strong{color:var(--text)}
+  .interest-list{list-style:none;margin:26px 0 0;padding:0}
+  .interest-list li{
+    display:flex;align-items:center;gap:14px;padding:15px 2px;border-top:1px solid var(--line);
+    font-weight:600;font-size:17px;
+  }
+  .interest-list li:last-child{border-bottom:1px solid var(--line)}
+  .interest-list .n{font-family:"IBM Plex Mono",monospace;color:var(--dim);font-size:13px;width:30px;flex:none}
+  .interest-list .arrow{margin-left:auto;color:var(--accent)}
+
+  /* Skills */
+  .skills-band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .filter-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .filter-btn{
+    background:none;border:1px solid var(--line2);color:var(--muted);border-radius:999px;
+    padding:10px 20px;font-weight:700;font-size:15px;min-height:44px;transition:all .18s ease;
+  }
+  .filter-btn:hover{color:var(--text);border-color:rgba(255,255,255,.4)}
+  .filter-btn[aria-pressed="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:#ffffff}
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skill-group{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    transition:opacity .3s ease,border-color .3s ease;
+  }
+  .skill-group.dimmed{opacity:.28}
+  .skill-group.lit{border-color:rgba(122,184,230,.55)}
+  .skill-group h3{margin:0 0 6px;font-family:"Bricolage Grotesque",sans-serif;font-size:22px;letter-spacing:-.015em;display:flex;align-items:center;gap:11px}
+  .skill-group h3 .glyph{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+  .skill-group>p{margin:0 0 20px;color:var(--dim);font-size:15px}
+  .skill-chips{display:flex;flex-wrap:wrap;gap:9px}
+  .skill-chip{
+    border:1px solid var(--line2);background:rgba(255,255,255,.035);border-radius:12px;
+    padding:9px 15px;font-weight:600;font-size:15.5px;
+  }
+  .skill-group h3 .glyph{background:var(--accent-soft);color:var(--accent)}
+
+  /* Projects */
+  .project{
+    display:grid;grid-template-columns:1.02fr .98fr;border:1px solid var(--line);border-radius:28px;
+    overflow:hidden;background:var(--panel);margin-bottom:28px;
+  }
+  .project.flip .p-visual{order:2}
+  .p-visual{position:relative;min-height:380px;display:flex;align-items:center;justify-content:center;padding:40px;overflow:hidden}
+  .p-visual.chain{background:radial-gradient(560px 380px at 22% 12%,rgba(122,184,230,.14),transparent 62%),#0e1a2e}
+  .p-visual.data{background:radial-gradient(560px 380px at 82% 8%,rgba(122,184,230,.14),transparent 62%),#0e1a2e}
+  .p-visual svg{width:100%;max-width:520px;height:auto;display:block}
+  .p-body{padding:44px 44px 40px;display:flex;flex-direction:column}
+  .p-meta{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:18px}
+  .p-tag{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--muted)}
+  .p-tag.hot{border-color:rgba(122,184,230,.5);color:#b9d9f4;background:var(--accent-soft)}
+  .p-date{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--dim);margin-left:auto}
+  .p-body h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.025em;font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:0 0 16px}
+  .p-body>p{color:var(--muted);margin:0 0 22px;font-size:17px}
+  .p-points{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:11px}
+  .p-points li{display:flex;gap:12px;color:var(--muted);font-size:16px;line-height:1.5}
+  .p-points li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);flex:none;margin-top:9px;transform:rotate(45deg)}
+  .p-points li strong{color:var(--text);font-weight:600}
+  .p-tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+  .p-actions{margin-top:26px}
+  .gh-link{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;
+    border:1px solid var(--line2);border-radius:999px;padding:12px 22px;min-height:48px;background:rgba(255,255,255,.03);
+    transition:border-color .18s ease,transform .18s ease,background .18s ease;
+  }
+  .gh-link:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .gh-link .ext{color:var(--accent)}
+
+  /* Education */
+  .edu-band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .timeline{position:relative;margin-top:8px}
+  .timeline::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--accent),var(--line2))}
+  .edu{position:relative;padding:8px 0 8px 56px;margin-bottom:44px}
+  .edu:last-child{margin-bottom:0}
+  .edu::before{content:"";position:absolute;left:2px;top:16px;width:20px;height:20px;border-radius:50%;
+    background:var(--bg2);border:3px solid var(--accent)}
+  .edu.past::before{border-color:var(--dim)}
+  .edu .when{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.04em}
+  .edu.past .when{color:var(--dim)}
+  .edu h3{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(25px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.12}
+  .edu .degree{font-size:19px;font-weight:600;margin:0 0 8px}
+  .edu p{color:var(--muted);margin:0;max-width:46em}
+  .edu .badge{display:inline-block;margin-left:12px;vertical-align:middle;font-family:"IBM Plex Mono",monospace;font-size:12px;
+    letter-spacing:.07em;text-transform:uppercase;color:#0b2239;background:var(--accent);border-radius:999px;padding:4px 11px;font-weight:600}
+
+  /* Contact */
+  .contact{text-align:center;position:relative;overflow:hidden}
+  .contact h2{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.035em;
+    font-size:clamp(44px,7.4vw,88px);line-height:1;margin:0 auto 22px;max-width:12em;text-wrap:balance;
+  }
+  .contact h2 .accent{color:var(--accent)}
+  .contact p{color:var(--muted);max-width:38em;margin:0 auto 38px;font-size:18.5px}
+  .contact .cta-row{justify-content:center}
+  .contact .btn{padding:15px 30px;font-size:17px;min-height:56px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--dim);font-size:14.5px}
+  .foot a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
+  .foot a:hover{color:var(--accent)}
+  .foot-links{display:flex;gap:18px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:44px;padding:60px 0 56px}
+    .about-grid{grid-template-columns:1fr;gap:36px}
+    .project{grid-template-columns:1fr}
+    .project.flip .p-visual{order:0}
+    .p-visual{min-height:0;padding:34px 24px}
+    .p-body{padding:34px 28px 32px}
+    nav.links{display:none}
+    .menu-btn{display:grid}
+    .brand small{display:none}
+  }
+  @media (max-width:640px){
+    section{padding:64px 0}
+    .wrap{padding:0 18px}
+    .skill-groups{grid-template-columns:1fr}
+    .nav-cta{display:none}
+    .p-date{margin-left:0;width:100%}
+    .edu{padding-left:44px}
+    .btn{padding:13px 20px}
+    .hero-meta{gap:8px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ticker-track{animation:none}
+    .status .dot{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn,.gh-link{transition:none}
+  }
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Nithin Reddy Thipparthi — home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>Nithin Reddy Thipparthi<small>AI / ML Engineering</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://www.linkedin.com/in/nithin-reddy-thipparthi/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.linkedin.com/in/nithin-reddy-thipparthi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/Thipparthinithinreddy" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span> Open to AI/ML internships — on-site, hybrid, or remote</span>
+        <h1>Nithin Reddy <span class="thin">Thipparthi</span></h1>
+        <p class="role">MS Computer Science @ Wright State University ’27 <span class="sep">|</span> AI/ML Engineering <span class="sep">|</span> Seeking AI/ML internships</p>
+        <p class="hero-sub">I build at the intersection of machine learning, deep learning, and generative AI — from tracing pharmaceutical supply chains on-chain to finding the story hidden in retail data.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View my projects
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Thipparthinithinreddy" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05 0 2.12-.01 1.53-.01 3.48 0 3.95 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/nithin-reddy-thipparthi/" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Fairborn, Ohio, United States</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg> Wright State University · Class of 2027</span>
+        </div>
+      </div>
+
+      <aside class="now-card" aria-label="Current focus">
+        <h2>Currently</h2>
+        <div class="now-row">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></span>
+          <div><b>MS in Computer Science</b><p>Wright State University, Aug 2025 – Aug 2027</p></div>
+        </div>
+        <div class="now-row">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+          <div><b>Seeking AI/ML internships</b><p>On-site, hybrid, or remote — Ohio and across the US</p></div>
+        </div>
+        <div class="now-row">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><b>Based in Fairborn, Ohio</b><p>United States</p></div>
+        </div>
+        <div class="focus-chips" aria-label="Focus areas">
+          <span class="chip">Machine Learning</span>
+          <span class="chip">Deep Learning</span>
+          <span class="chip">NLP</span>
+          <span class="chip">Generative AI</span>
+          <span class="chip">LLMs</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>TensorFlow</span><span>PyTorch</span><span>Generative AI</span><span>Large Language Models</span><span>NLP</span><span>Scikit-Learn</span><span>Data Analysis</span><span>SQL</span><span>Git</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="title">About</h2></div>
+      <div class="about-grid">
+        <p class="about-big reveal">Turning data into <em>intelligent systems</em> — and learning how models earn trust in the real world.</p>
+        <div class="about-copy reveal">
+          <p>I’m an <strong>MS Computer Science student at Wright State University (Class of 2027)</strong> focused on AI/ML engineering. My interests span machine learning, deep learning, natural language processing, generative AI, and large language models.</p>
+          <p>Before my master’s, I completed a bachelor’s in Computer Science &amp; Engineering (AI &amp; ML), where I built a blockchain system for tracing pharmaceutical products through the supply chain and an exploratory analysis of retail orders — projects that taught me to pair models and data with real-world problems.</p>
+          <p>I’m now <strong>seeking AI/ML engineering internship opportunities</strong> — on-site, hybrid, or remote, in Ohio and across the US.</p>
+          <ul class="interest-list">
+            <li><span class="n">01</span> Machine Learning <span class="arrow" aria-hidden="true">→</span></li>
+            <li><span class="n">02</span> Deep Learning <span class="arrow" aria-hidden="true">→</span></li>
+            <li><span class="n">03</span> Natural Language Processing <span class="arrow" aria-hidden="true">→</span></li>
+            <li><span class="n">04</span> Generative AI &amp; Large Language Models <span class="arrow" aria-hidden="true">→</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills-band">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="title">Skills</h2></div>
+      <p class="sec-lede reveal">The toolkit I’m building my AI/ML engineering practice on. Filter by area to explore.</p>
+      <div class="filter-row reveal" role="group" aria-label="Filter skills by area">
+        <button class="filter-btn" data-filter="all" aria-pressed="true">All skills</button>
+        <button class="filter-btn" data-filter="core" aria-pressed="false">Core AI / ML</button>
+        <button class="filter-btn" data-filter="genai" aria-pressed="false">GenAI &amp; NLP</button>
+        <button class="filter-btn" data-filter="data" aria-pressed="false">Data &amp; Tools</button>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group reveal" data-group="core">
+          <h3><span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="12" r="2.4"/><path d="M7.2 7.2 16.8 11M7.2 16.8 16.8 13"/></svg></span>Core AI / ML</h3>
+          <p>Foundations for building and training intelligent models.</p>
+          <div class="skill-chips">
+            <span class="skill-chip">Artificial Intelligence</span>
+            <span class="skill-chip">Machine Learning</span>
+            <span class="skill-chip">Deep Learning</span>
+            <span class="skill-chip">TensorFlow</span>
+            <span class="skill-chip">PyTorch</span>
+            <span class="skill-chip">Scikit-Learn</span>
+          </div>
+        </div>
+        <div class="skill-group reveal" data-group="genai">
+          <h3><span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8Z"/></svg></span>Generative AI &amp; NLP</h3>
+          <p>Language models and the systems built on top of them.</p>
+          <div class="skill-chips">
+            <span class="skill-chip">Generative AI</span>
+            <span class="skill-chip">Large Language Models</span>
+            <span class="skill-chip">Natural Language Processing</span>
+          </div>
+        </div>
+        <div class="skill-group reveal" data-group="data">
+          <h3><span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>Programming &amp; Data</h3>
+          <p>Working with data — querying, analyzing, and telling its story.</p>
+          <div class="skill-chips">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">SQL</span>
+            <span class="skill-chip">Data Analysis</span>
+          </div>
+        </div>
+        <div class="skill-group reveal" data-group="data">
+          <h3><span class="glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4-6 3.4-9.4 5"/></svg></span>Tools &amp; Workflow</h3>
+          <p>Version control and collaborative development.</p>
+          <div class="skill-chips">
+            <span class="skill-chip">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="title">Projects</h2></div>
+      <p class="sec-lede reveal">Two bachelor’s projects, published on GitHub — one fighting counterfeit drugs with blockchain, one reading the story in retail data.</p>
+
+      <article class="project reveal">
+        <div class="p-visual chain" aria-hidden="true">
+          <svg viewBox="0 0 520 340" role="img" aria-label="Diagram of a drug moving through a blockchain-traced supply chain">
+            <defs>
+              <linearGradient id="chainLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#3a7cbe"/><stop offset=".6" stop-color="#7ab8e6"/><stop offset="1" stop-color="#5fb8ad"/>
+              </linearGradient>
+            </defs>
+            <path d="M70 170 H450" stroke="url(#chainLine)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+            <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#b6c0d1" text-anchor="middle">
+              <g>
+                <rect x="22" y="118" width="96" height="104" rx="16" fill="#142238" stroke="rgba(148,163,184,.45)"/>
+                <text x="70" y="152" fill="#7ab8e6" font-size="12">BLOCK 01</text>
+                <text x="70" y="186" fill="#f2f5f9" font-family="Figtree, sans-serif" font-weight="700" font-size="15">Manufacturer</text>
+                <text x="70" y="206">drug added</text>
+              </g>
+              <g>
+                <rect x="160" y="118" width="96" height="104" rx="16" fill="#142238" stroke="rgba(148,163,184,.45)"/>
+                <text x="208" y="152" fill="#7ab8e6" font-size="12">BLOCK 02</text>
+                <text x="208" y="186" fill="#f2f5f9" font-family="Figtree, sans-serif" font-weight="700" font-size="15">Distributor</text>
+                <text x="208" y="206">update traced</text>
+              </g>
+              <g>
+                <rect x="298" y="118" width="96" height="104" rx="16" fill="#142238" stroke="rgba(148,163,184,.45)"/>
+                <text x="346" y="152" fill="#7ab8e6" font-size="12">BLOCK 03</text>
+                <text x="346" y="186" fill="#f2f5f9" font-family="Figtree, sans-serif" font-weight="700" font-size="15">Pharmacy</text>
+                <text x="346" y="206">status logged</text>
+              </g>
+              <g>
+                <rect x="424" y="118" width="84" height="104" rx="16" fill="rgba(95,184,173,.12)" stroke="#5fb8ad"/>
+                <path d="M448 158 l12 12 22-24" stroke="#5fb8ad" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="466" y="196" fill="#f2f5f9" font-family="Figtree, sans-serif" font-weight="700" font-size="15">Verified</text>
+                <text x="466" y="214">by user</text>
+              </g>
+              <text x="260" y="70" fill="#8e9bb0" letter-spacing="3" font-size="12">ETHEREUM SMART CONTRACTS · WEB3.PY · DJANGO</text>
+              <text x="260" y="292" fill="#8e9bb0" font-size="13">Every handoff appended on-chain — history anyone can verify</text>
+            </g>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div class="p-meta">
+            <span class="p-tag hot">Bachelor’s Major Project</span>
+            <span class="p-tag">Team Project</span>
+            <span class="p-date">Aug 2024 – Apr 2025</span>
+          </div>
+          <h3>Drug Traceability Using Blockchain Technology</h3>
+          <p>A prototype that tracks pharmaceutical products through the supply chain to fight counterfeit drugs — every step recorded on Ethereum so a medicine’s journey can be verified end to end.</p>
+          <ul class="p-points">
+            <li><span><strong>Admins add drugs</strong> and append tracing updates as products move through the chain.</span></li>
+            <li><span><strong>Users verify status and history</strong> of a product before trusting it.</span></li>
+            <li><span>Built with <strong>Ethereum smart contracts</strong>, connected via <strong>Web3.py</strong>, with a <strong>Django</strong> web application.</span></li>
+          </ul>
+          <div class="p-tech">
+            <span class="chip">Ethereum</span><span class="chip">Smart Contracts</span><span class="chip">Web3.py</span><span class="chip">Django</span><span class="chip">Python</span>
+          </div>
+          <div class="p-actions">
+            <a class="gh-link" href="https://github.com/Thipparthinithinreddy/drug-traceability-blockchain" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05 0 2.12-.01 1.53-.01 3.48 0 3.95 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              View on GitHub <span class="ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project flip reveal">
+        <div class="p-visual data" aria-hidden="true">
+          <svg viewBox="0 0 520 340" role="img" aria-label="Schematic bar chart of monthly retail orders peaking in November 2011">
+            <g font-family="IBM Plex Mono, monospace">
+              <text x="40" y="52" fill="#8e9bb0" letter-spacing="3" font-size="12">MONTHLY ORDER TREND</text>
+              <g stroke="rgba(255,255,255,.08)"><path d="M40 110H480M40 170H480M40 230H480"/></g>
+              <g>
+                <rect x="52"  y="216" width="34" height="64"  rx="6" fill="rgba(122,184,230,.38)"/>
+                <rect x="104" y="196" width="34" height="84"  rx="6" fill="rgba(122,184,230,.48)"/>
+                <rect x="156" y="206" width="34" height="74"  rx="6" fill="rgba(122,184,230,.42)"/>
+                <rect x="208" y="176" width="34" height="104" rx="6" fill="rgba(122,184,230,.58)"/>
+                <rect x="260" y="188" width="34" height="92"  rx="6" fill="rgba(122,184,230,.5)"/>
+                <rect x="312" y="150" width="34" height="130" rx="6" fill="rgba(122,184,230,.68)"/>
+                <rect x="364" y="92"  width="34" height="188" rx="6" fill="#7ab8e6"/>
+                <rect x="416" y="140" width="34" height="140" rx="6" fill="rgba(122,184,230,.55)"/>
+              </g>
+              <path d="M40 280H480" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+              <circle cx="381" cy="92" r="7" fill="#0b1120" stroke="#7ab8e6" stroke-width="3"/>
+              <text x="381" y="70" fill="#b9d9f4" font-size="14" font-weight="600" text-anchor="middle">Peak · Nov 2011</text>
+              <text x="40" y="316" fill="#8e9bb0" font-size="13">Orders per customer · spend per customer · monthly trends</text>
+            </g>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div class="p-meta">
+            <span class="p-tag hot">Bachelor’s Minor Project</span>
+            <span class="p-tag">Team Project</span>
+            <span class="p-date">May – Jul 2024</span>
+          </div>
+          <h3>Explanatory Data Analysis — Retail Orders</h3>
+          <p>An exploratory analysis of retail orders that turns raw transactions into answers: who orders, who spends, and when demand surges.</p>
+          <ul class="p-points">
+            <li><span>Profiled <strong>orders per customer</strong> and <strong>spend per customer</strong> across the dataset.</span></li>
+            <li><span>Tracked <strong>monthly order trends</strong>, with reported charts peaking in <strong>November 2011</strong>.</span></li>
+            <li><span>Analyzed and visualized with <strong>Python, pandas, and matplotlib</strong>.</span></li>
+          </ul>
+          <div class="p-tech">
+            <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">matplotlib</span><span class="chip">Data Analysis</span>
+          </div>
+          <div class="p-actions">
+            <a class="gh-link" href="https://github.com/Thipparthinithinreddy/retail-exploratory-data-analysis" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05 0 2.12-.01 1.53-.01 3.48 0 3.95 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              View on GitHub <span class="ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="edu-band">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="title">Education</h2></div>
+      <p class="sec-lede reveal">From a bachelor’s in AI &amp; ML in Hyderabad to a master’s in Computer Science in Ohio.</p>
+      <div class="timeline">
+        <div class="edu reveal">
+          <span class="when">Aug 2025 – Aug 2027</span>
+          <h3>Wright State University <span class="badge">In Progress</span></h3>
+          <p class="degree">MS, Computer Science</p>
+          <p>Graduate study focused on AI/ML engineering — machine learning, deep learning, NLP, generative AI, and large language models. Based in Fairborn, Ohio, and seeking AI/ML internship opportunities.</p>
+        </div>
+        <div class="edu past reveal">
+          <span class="when">2021 – Jun 2025</span>
+          <h3>Marri Laxman Reddy Institute of Technology and Management</h3>
+          <p class="degree">Bachelor’s, Computer Science &amp; Engineering (AI &amp; ML)</p>
+          <p>MLRITM, affiliated with JNTU Hyderabad. Completed a major team project on blockchain-based drug traceability and a minor team project on retail orders data analysis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head reveal" style="justify-content:center"><span class="sec-num">05</span><h2 class="title" style="font-size:20px;font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)">Contact</h2></div>
+      <h2 class="reveal">Let’s build <span class="accent">intelligent</span> systems together.</h2>
+      <p class="reveal">I’m seeking AI/ML engineering internships — on-site, hybrid, or remote, in Ohio and across the US. The fastest way to reach me is LinkedIn; my code lives on GitHub.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/nithin-reddy-thipparthi/" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          Connect on LinkedIn
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Thipparthinithinreddy" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05 0 2.12-.01 1.53-.01 3.48 0 3.95 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Explore my GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Nithin Reddy Thipparthi · Fairborn, Ohio</span>
+    <span class="foot-links">
+      <a href="https://github.com/Thipparthinithinreddy" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/nithin-reddy-thipparthi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="#top">Back to top ↑</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuBtn.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  mobileMenu.addEventListener("click", function(e){
+    if (e.target.closest("a")) {
+      mobileMenu.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded","false");
+      menuBtn.setAttribute("aria-label","Open menu");
+    }
+  });
+
+  /* Duplicate ticker for a seamless loop */
+  var track = document.getElementById("tickerTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Skill filter */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var groups = document.querySelectorAll(".skill-group");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-filter");
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      groups.forEach(function(g){
+        var match = f === "all" || g.getAttribute("data-group") === f;
+        g.classList.toggle("dimmed", !match);
+        g.classList.toggle("lit", f !== "all" && match);
+      });
+    });
+  });
+
+  /* Neural-network canvas in the hero */
+  var canvas = document.getElementById("net");
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, nodes = [], mouse = { x: -9999, y: -9999 }, raf = null, running = true;
+
+  function resize(){
+    var rect = canvas.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width; H = rect.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(28, Math.min(78, Math.floor(W * H / 22000)));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32,
+        r: Math.random() * 1.7 + 1.1,
+        hue: Math.random()
+      });
+    }
+  }
+
+  var PALETTE = ["122,184,230", "122,184,230", "148,163,184", "226,232,240", "95,184,173"];
+  function colorFor(n, alpha){
+    return "rgba(" + PALETTE[Math.floor(n.hue * PALETTE.length) % PALETTE.length] + "," + alpha + ")";
+  }
+
+  function frame(){
+    ctx.clearRect(0, 0, W, H);
+    var LINK = 132;
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0 || a.x > W) a.vx *= -1;
+      if (a.y < 0 || a.y > H) a.vy *= -1;
+      a.x = Math.max(0, Math.min(W, a.x));
+      a.y = Math.max(0, Math.min(H, a.y));
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j];
+        var dx = a.x - b.x, dy = a.y - b.y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < LINK * LINK) {
+          var alpha = (1 - Math.sqrt(d2) / LINK) * 0.34;
+          ctx.strokeStyle = "rgba(148,163,184," + alpha + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      var mdx = a.x - mouse.x, mdy = a.y - mouse.y;
+      var md = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (md < 190) {
+        ctx.strokeStyle = "rgba(122,184,230," + ((1 - md / 190) * 0.55) + ")";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+      ctx.fillStyle = colorFor(a, 0.85);
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (running && !reduced) raf = requestAnimationFrame(frame);
+  }
+
+  resize();
+  if (reduced) { frame(); }
+  else { raf = requestAnimationFrame(frame); }
+
+  var resizeTimer;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ resize(); if (reduced) frame(); }, 160);
+  });
+  canvas.parentElement.addEventListener("pointermove", function(e){
+    var rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  canvas.parentElement.addEventListener("pointerleave", function(){
+    mouse.x = -9999; mouse.y = -9999;
+  });
+  if ("IntersectionObserver" in window && !reduced) {
+    new IntersectionObserver(function(entries){
+      var visible = entries[0].isIntersecting;
+      if (visible && !running) { running = true; raf = requestAnimationFrame(frame); }
+      if (!visible && running) { running = false; if (raf) cancelAnimationFrame(raf); }
+    }).observe(canvas);
+  }
+})();
+</script>
+</body>
+</html>
